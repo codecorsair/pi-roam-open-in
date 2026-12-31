@@ -13,7 +13,10 @@ If staging fails, fix the cause and rerun the GitHub run. If the tag itself is w
 
 For each package this repository publishes, its trusted publisher on npmjs.com is: GitHub Actions, user `codecorsair`, repository `pi-roam-open-in`, workflow `publish.yml`, no environment, **stage only**. npm expects a first publish within two days of setting it up.
 
-## Before the first release
+## The first release
 
-- Create `jb/pi-roam-open-in` on Gitea and `codecorsair/pi-roam-open-in` on GitHub, and set up the push mirror. The first push to `main` with CI on tags `v0.1.0`, so do the npm setup first.
-- CI runs the unit and server tests, not `npm run test:e2e` (it needs Chrome or Chromium): run it by hand.
+npm only takes a trusted publisher for a package that exists, so 0.1.0 was published by hand (`npm publish` of the
+tarball `scripts/check.sh` packs) before the first push to Gitea. Add the trusted publisher above before the next
+version.
+
+CI runs the unit and server tests, not `npm run test:e2e` (it needs Chrome or Chromium): run it by hand.
