@@ -42,7 +42,9 @@
 		"README.md",
 		"LICENSE",
 		"CHANGELOG.md",
-		"media/menu.png"
+		"media/menu.png",
+		"media/settings.png",
+		"media/machines.png"
 	],
 	"publishConfig": {
 		"registry": "https://registry.npmjs.org/",

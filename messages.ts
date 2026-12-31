@@ -16,7 +16,7 @@ export const messages = openInPlugin.messages({
 		remoteTemplate: "Address over SSH",
 		customNote: "Use {path} for the folder and {host} for the SSH host. A custom item shows once it has a name.",
 		machines: "Machines",
-		here: (machine: string) => `${machine} is this computer`,
+		here: (machine: string) => `${machine}: same computer as this browser`,
 		user: (machine: string) => `SSH user on ${machine}`,
 		userDefault: "your SSH default",
 		host: (machine: string) => `SSH host of ${machine}`,
@@ -41,7 +41,7 @@ export const messages = openInPlugin.messages({
 		customNote:
 			"{path} steht für den Ordner, {host} für den SSH-Host. Ein eigener Eintrag erscheint, sobald er einen Namen hat.",
 		machines: "Rechner",
-		here: (machine: string) => `${machine} ist dieser Computer`,
+		here: (machine: string) => `${machine}: derselbe Computer wie dieser Browser`,
 		user: (machine: string) => `SSH-Benutzer auf ${machine}`,
 		userDefault: "deine SSH-Vorgabe",
 		host: (machine: string) => `SSH-Host von ${machine}`,
