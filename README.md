@@ -3,7 +3,7 @@
 Open a Pi session's or project's folder in your editor, from the sidebar. It opens on the device you are using: from its
 own disk, or over SSH when Pi runs on another machine.
 
-![A project's menu in the Pi sidebar with Open in VS Code, VSCodium, Zed, two copy items and a custom app](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.1.0/media/menu.png)
+![A project's menu in the Pi sidebar with Open in VS Code, VSCodium, Zed, two copy items and a custom app](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.2.0/media/menu.png)
 
 - VS Code and its relatives, Zed, Warp, SFTP, or your own app by its address.
 - Or copy the folder path, or a command that takes a terminal there.
@@ -32,11 +32,11 @@ To turn it off: `pi-roam plugin off jbcode.open-in`.
 Click your name, then **Open in**, and turn on the apps this device has. Nothing is on at first, since a browser can't
 see which apps are installed.
 
-![The Open in settings, with switches for each editor and tool](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.1.0/media/settings.png)
+![The Open in settings, with switches for each editor and tool](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.2.0/media/settings.png)
 
 Further down are your own apps and the machines Pi works on.
 
-![Three custom app entries, and the SSH user and host of a machine](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.1.0/media/machines.png)
+![Three custom app entries, and a machine with its SSH user, host and test command](https://cdn.jsdelivr.net/npm/@jbcode/pi-roam-open-in@0.2.0/media/machines.png)
 
 For each machine:
 

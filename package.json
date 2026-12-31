@@ -1,6 +1,6 @@
 {
 	"name": "@jbcode/pi-roam-open-in",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"type": "module",
 	"description": "Adds Open in items to the sidebar menu of sessions and projects: open their folder in an editor or other app on the device you are using, on its own disk or over SSH.",
 	"license": "MIT",
