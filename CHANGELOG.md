@@ -1,3 +1,11 @@
+## [Unreleased]
+
+### Added
+
+- The Pi server's Tailscale name as its SSH host where Tailscale runs: the default when Pi is opened by that name,
+  offered otherwise.
+- **Copy SSH test command** for each machine reached over SSH.
+
 ## [0.1.0]
 
 ### Added

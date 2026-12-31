@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { act, custom, sshName, TARGETS, type Target } from "../targets.ts";
+import { act, custom, defaultHost, sshName, TARGETS, type Target, tailnetName, testCommand } from "../targets.ts";
 
 const target = (id: string): Target => TARGETS.find((found) => found.id === id) as Target;
 const remote = { local: false, user: "jb", host: "192.168.1.12" };
@@ -50,4 +50,22 @@ it("takes names, never a password", () => {
 		assert.equal(sshName(text), undefined);
 	}
 	assert.equal(custom({ name: "n", local: "", remote: "sftp://jb:secret@{host}{path}" }).remote, undefined);
+});
+
+it("reads the machine's Tailscale name while it runs", () => {
+	const status = (BackendState: string) => JSON.stringify({ BackendState, Self: { DNSName: "box.tail1.ts.net." } });
+	assert.equal(tailnetName(status("Running")), "box.tail1.ts.net");
+	assert.equal(tailnetName(status("Stopped")), "");
+	assert.equal(tailnetName("not json"), "");
+});
+
+it("tests SSH without ever being asked anything", () => {
+	assert.equal(testCommand("jb@box"), "ssh -o BatchMode=yes 'jb@box' echo ok");
+});
+
+it("defaults to the Tailscale name only on a page opened by it", () => {
+	const server = { host: "192.168.1.12", tailscale: "box.tail1.ts.net" };
+	assert.equal(defaultHost("Box.tail1.ts.net", server), "box.tail1.ts.net");
+	assert.equal(defaultHost("pi.example.com", server), "192.168.1.12");
+	assert.equal(defaultHost("", { host: "192.168.1.12", tailscale: "" }), "192.168.1.12");
 });

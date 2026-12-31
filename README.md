@@ -43,7 +43,10 @@ For each machine:
 - **Same computer as this browser:** folders open from disk. This is the default for the Pi server's machine when you
   open Pi on `localhost`.
 - **Otherwise:** folders open over SSH. For the Pi server's machine the user and host default to the user Pi runs as and
-  its address on the local network, shown in grey. Other machines need a host.
+  its address on the local network (its
+  Tailscale name instead when you opened Pi by that), shown in grey. Other machines need a host.
+
+When the Pi server runs Tailscale, the settings also offer its Tailscale name as the host.
 
 Type a user or host to override a default, for example a VPN name for when you are away. An alias from your SSH config
 works as the host; put a port, a key file or an IPv6 address there.
@@ -76,7 +79,12 @@ myapp://open{path}
 myapp://ssh/{host}{path}
 ```
 
-## SSH keys only
+## SSH keys
+
+The plugin saves only user and host names, never a password or a key, and refuses text carrying a password.
+
+**Test it:** under each machine, **Copy SSH test command** copies `ssh -o BatchMode=yes user@host echo ok`. Run it in a
+terminal on your device. `ok` means SSH signs in without asking you anything. The browser can't make this test itself.
 
 Set up key access from your device to the machine first:
 
@@ -84,9 +92,8 @@ Set up key access from your device to the machine first:
 ssh-copy-id user@host
 ```
 
-The plugin saves only user and host names, never a password or a key, and refuses text carrying a password. The copied
-terminal command turns password sign-in off. An editor or app opened by a link follows its own SSH settings: to rule
-passwords out there too, set `PasswordAuthentication no` and `KbdInteractiveAuthentication no` in the machine's
+The copied terminal command turns password sign-in off. An editor or app opened by a link follows its own SSH settings:
+to rule passwords out there too, set `PasswordAuthentication no` and `KbdInteractiveAuthentication no` in the machine's
 `sshd_config`.
 
 ## If something doesn't work

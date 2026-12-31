@@ -9,6 +9,7 @@ import {
 } from "@earendil-works/pi-roam/v1";
 import { type MachineId, ThisDevice } from "@earendil-works/pi-roam/v1/environments";
 import {
+	ActionRow,
 	InputRow,
 	RowHeading,
 	RowList,
@@ -24,7 +25,7 @@ import { Fragment, useEffect, useState } from "react";
 import { serverName } from "./actions.ts";
 import { CUSTOM_SLOTS, NO_CUSTOM, reachOf, type ServerName, useDevice, writeDevice } from "./device.ts";
 import { messages } from "./messages.ts";
-import { type Custom, hasPassword, type Reach, sshName, TARGETS } from "./targets.ts";
+import { type Custom, hasPassword, type Reach, sshAddress, sshName, TARGETS, testCommand } from "./targets.ts";
 
 const INFO = ["info"] as const;
 
@@ -151,11 +152,42 @@ function Machines({ pi }: { readonly pi: WorkspaceId }) {
 									placeholder={at.host || "host"}
 									value={at.set.host}
 								/>
+								{machine === server && ssh?.tailscale && at.host !== ssh.tailscale ? (
+									<ActionRow
+										data={{ "data-tailscale": "" }}
+										label={t("useTailscale", ssh.tailscale)}
+										onChoose={() => change({ host: ssh.tailscale })}
+									/>
+								) : null}
+								<Test reach={at} />
 							</>
 						)}
 					</RowList>
 				);
 			})}
+		</>
+	);
+}
+
+/** The command to try SSH with from this device (a browser can't): a row copying it, and the command itself. */
+function Test({ reach }: { readonly reach: Reach }) {
+	const { t } = useMessages(messages);
+	const [copied, setCopied] = useState("");
+	const ssh = sshAddress(reach);
+	if (typeof ssh === "string") return <RowNote data={{ "data-ssh-test": "" }}>{t(ssh)}</RowNote>;
+	const command = testCommand(ssh.address);
+	// Refused or missing (plain HTTP): the command stays in view to copy by hand.
+	const copy = () =>
+		navigator.clipboard?.writeText(command).then(
+			() => setCopied(command),
+			() => setCopied(""),
+		);
+	return (
+		<>
+			<ActionRow data={{ "data-ssh-copy": "" }} label={t("test")} onChoose={copy} />
+			<RowNote data={{ "data-ssh-test": "" }}>
+				{copied === command ? t("testCopied", command) : t("testNote", command)}
+			</RowNote>
 		</>
 	);
 }

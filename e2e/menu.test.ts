@@ -60,6 +60,9 @@ it("opens a project from its menu at the default SSH address", async () => {
 			`[...document.querySelectorAll("input")].some((e) => e.placeholder === "${userInfo().username}")`,
 		);
 		await browser.screenshot(`${SHOTS}open-in-settings.png`);
+		const test = `document.querySelector("[data-ssh-test]")?.textContent`;
+		await browser.wait(`${test}?.includes("ssh -o BatchMode=yes '${userInfo().username}@")`);
+		await browser.click("[data-ssh-copy]");
 
 		await page.open(`/w/${made.pi}`);
 		const row = `[data-coding-row="${made.workspace}"]`;

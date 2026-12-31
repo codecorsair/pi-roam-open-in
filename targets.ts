@@ -6,6 +6,38 @@
  */
 export type Reach = { readonly local: boolean; readonly user: string; readonly host: string };
 
+/** This machine's MagicDNS name in `tailscale status --json`'s answer; `""` while Tailscale isn't running. */
+export function tailnetName(status: string): string {
+	try {
+		const { BackendState, Self } = JSON.parse(status) as { BackendState?: unknown; Self?: { DNSName?: unknown } };
+		const name = Self?.DNSName;
+		return BackendState === "Running" && typeof name === "string" ? name.replace(/\.$/, "") : "";
+	} catch {
+		return "";
+	}
+}
+
+/** Whom SSH connects to (`user@host`); else why it can't. */
+export function sshAddress(reach: Reach): { readonly address: string } | "noHost" {
+	if (reach.host === "") return "noHost";
+	return { address: reach.user === "" ? reach.host : `${reach.user}@${reach.host}` };
+}
+
+/** A command showing whether this device signs in there without being asked anything: it prints `ok`. */
+export function testCommand(address: string): string {
+	return `ssh -o BatchMode=yes ${quoted(address)} echo ok`;
+}
+
+/**
+ * The Pi server's default SSH host: its Tailscale name where the page was opened by it (the device is then most likely
+ * on the tailnet), else its local network address.
+ */
+export function defaultHost(page: string, server: { readonly host: string; readonly tailscale: string }): string {
+	return page.toLowerCase() === server.tailscale.toLowerCase() && server.tailscale !== ""
+		? server.tailscale
+		: server.host;
+}
+
 /** A typed user or host name, `user@host` split; none for what is no name, such as one carrying a password. */
 export function sshName(text: string): { readonly user?: string; readonly host: string } | undefined {
 	const [, user, host] = /^(?:([^@:/\s]*)@)?([^@/\s]*)$/.exec(text.trim()) ?? [];
@@ -138,6 +170,7 @@ export function act(
 	if (reach.local) return target.local ? { kind, text: target.local(folder) } : "noLocal";
 	if (!target.remote) return "noRemote";
 	// A folder's own path needs no host.
-	if (reach.host === "" && target.remote(folder, "") !== folder) return "noHost";
-	return { kind, text: target.remote(folder, reach.user === "" ? reach.host : `${reach.user}@${reach.host}`) };
+	if (target.remote(folder, "") === folder) return { kind, text: folder };
+	const ssh = sshAddress(reach);
+	return typeof ssh === "string" ? ssh : { kind, text: target.remote(folder, ssh.address) };
 }

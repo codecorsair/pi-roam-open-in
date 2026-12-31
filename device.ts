@@ -2,7 +2,7 @@
 // own, never the account's: two computers of one person differ in both.
 
 import { useSyncExternalStore } from "react";
-import type { Custom, Reach } from "./targets.ts";
+import { type Custom, defaultHost, type Reach } from "./targets.ts";
 
 export type DeviceSettings = {
 	readonly targets: readonly string[];
@@ -40,12 +40,12 @@ export function useDevice(): DeviceSettings {
 	}, readDevice);
 }
 
-/** How the Pi's own machine is reached on its local network (`ServerSsh`; `""`: unknown). */
-export type ServerName = { readonly user: string; readonly host: string };
+/** How the Pi's own machine is reached (`ServerSsh`; `""`: unknown). */
+export type ServerName = { readonly user: string; readonly host: string; readonly tailscale: string };
 
 /**
  * The device's reach of a machine: what it set (`set`), each name left empty filled, for the Pi's own machine
- * (`server`), from its local network's. That machine is this computer unless set where Pi is opened on `localhost`.
+ * (`server`), from what the server says (`defaultHost`). That machine is this computer unless set where Pi is opened on `localhost`.
  */
 export function reachOf(
 	settings: DeviceSettings,
@@ -58,7 +58,12 @@ export function reachOf(
 		user: saved?.user ?? "",
 		host: saved?.host ?? "",
 	};
-	return { ...set, user: set.user || (server?.user ?? ""), host: set.host || (server?.host ?? ""), set };
+	return {
+		...set,
+		user: set.user || (server?.user ?? ""),
+		host: set.host || (server ? defaultHost(location.hostname, server) : ""),
+		set,
+	};
 }
 
 function parse(raw: string | null): DeviceSettings {
