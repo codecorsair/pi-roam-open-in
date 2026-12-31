@@ -1,0 +1,55 @@
+{
+	"name": "@jbcode/pi-roam-open-in",
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Adds Open in items to the sidebar menu of sessions and projects: open their folder in an editor or other app on the device you are using, on its own disk or over SSH.",
+	"license": "MIT",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.10.0"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.12.0",
+		"@biomejs/biome": "2.3.5",
+		"@types/node": "22.19.19",
+		"typescript": "7.1.1-rc"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit \"test/*.test.ts\"",
+		"test:e2e": "node --disable-warning=ExperimentalWarning --import @earendil-works/pi-roam/v1/testing/register --test --test-timeout=120000 --test-force-exit \"e2e/*.test.ts\""
+	},
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"files": [
+		"plugin.json",
+		"plugin.ts",
+		"contract.ts",
+		"server.ts",
+		"actions.ts",
+		"device.ts",
+		"messages.ts",
+		"settings.tsx",
+		"targets.ts",
+		"web.tsx",
+		"README.md",
+		"LICENSE",
+		"CHANGELOG.md",
+		"media/menu.png"
+	],
+	"publishConfig": {
+		"registry": "https://registry.npmjs.org/",
+		"access": "public"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/codecorsair/pi-roam-open-in.git"
+	}
+}

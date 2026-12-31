@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "jbcode.open-in",
+	"version": "0.1.0",
+	"title": "Open in",
+	"description": "Adds Open in items to the sidebar menu of sessions and projects: open their folder in an editor or other app on the device you are using, on its own disk or over SSH.",
+	"requires": ["pi.coding", "pi.environments", "pi.preferences", "pi.sessions"]
+}
